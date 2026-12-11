@@ -664,6 +664,18 @@ the servo to scan.
 
 Test each subsystem separately before combining them.
 
+### 12.1 Serial motor-driver test
+
+The standalone Arduino sketch in [`test/motor_driver_serial_test.ino`](test/motor_driver_serial_test.ino)
+uses the L298N pins listed above. Upload it to the Uno, open Serial
+Monitor at 9600 baud, and select a line ending. Raise the wheels clear of
+the ground for the first test. Enter `HELP` to list commands; use
+`SPEED 80` to start at a low PWM value, `MOTOR L FWD` and
+`MOTOR R FWD` to test motors separately, and `STOP` to stop both motors.
+The speed range is 0--255. Verify the motor supply and common ground
+before powering the driver; do not power the motors from the Arduino 5V
+pin.
+
   -----------------------------------------------------------------------
   Test                    Procedure               Expected result
   ----------------------- ----------------------- -----------------------
